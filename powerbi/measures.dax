@@ -1,0 +1,31 @@
+Alerts in Queue = CALCULATE ( COUNTROWS ( fact_alerts ), fact_alerts[rank] <= Capacity[Capacity Value] )
+
+Confirmed in Queue =
+CALCULATE ( COUNTROWS ( fact_alerts ), fact_alerts[rank] <= Capacity[Capacity Value], fact_alerts[suspicious] = TRUE () )
+
+Precision = DIVIDE ( [Confirmed in Queue], [Alerts in Queue] )
+
+-- share of the confirmed cases among the 60 best-ranked alerts per week, which is what the extract holds
+Recall in Extract = DIVIDE ( [Confirmed in Queue], CALCULATE ( COUNTROWS ( fact_alerts ), fact_alerts[suspicious] = TRUE () ) )
+
+Value Moved = SUM ( fact_weekly_flows[amount] )
+
+Tier 3 Value = SUM ( fact_weekly_flows[tier3_amount] )
+
+Cash Deposits = CALCULATE ( [Value Moved], fact_weekly_flows[channel] = "cash", fact_weekly_flows[direction] = "in" )
+
+Value Moved Previous Week =
+VAR w = MAX ( dim_week[week] )
+RETURN CALCULATE ( [Value Moved], REMOVEFILTERS ( dim_week ), dim_week[week] = w - 7 )
+
+Alerts for Rule =
+VAR r = SELECTEDVALUE ( dim_rule[code] )
+RETURN
+    CALCULATE (
+        COUNTROWS ( fact_alerts ),
+        fact_alerts[rank] <= Capacity[Capacity Value],
+        FILTER (
+            fact_alerts,
+            SWITCH ( r, "R1", fact_alerts[R1], "R2", fact_alerts[R2], "R3", fact_alerts[R3], "R4", fact_alerts[R4], "R5", fact_alerts[R5], FALSE () )
+        )
+    )

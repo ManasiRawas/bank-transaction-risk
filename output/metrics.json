@@ -1,0 +1,124 @@
+{
+  "transactions": 1220904,
+  "customers": 6000,
+  "test_weeks": 11,
+  "test_customer_weeks": 63668,
+  "suspicious_share": 0.006266884463152604,
+  "capacity_per_week": 25,
+  "all_rule_alerts": {
+    "alerts": 1146,
+    "per_week": 104.18181818181819,
+    "precision": 0.2181500872600349,
+    "recall": 0.6265664160401002
+  },
+  "at_capacity": {
+    "Rules only": {
+      "alerts": 275,
+      "precision": 0.4909090909090909,
+      "recall": 0.3383458646616541,
+      "customers_found": 0.4864864864864865
+    },
+    "Rules + model": {
+      "alerts": 275,
+      "precision": 0.9381818181818182,
+      "recall": 0.6466165413533834,
+      "customers_found": 0.8108108108108109
+    }
+  },
+  "ranking": {
+    "Rules only": {
+      "roc_auc": 0.8086195867103786,
+      "average_precision": 0.38219467445214633
+    },
+    "Rules + model": {
+      "roc_auc": 0.9982950627608235,
+      "average_precision": 0.9046329626572909
+    }
+  },
+  "by_rule": [
+    {
+      "rule": "Structuring",
+      "code": "R1",
+      "alerts": 96,
+      "precision": 0.84375
+    },
+    {
+      "rule": "Rapid movement",
+      "code": "R2",
+      "alerts": 346,
+      "precision": 0.22832369942196531
+    },
+    {
+      "rule": "High-risk jurisdiction",
+      "code": "R3",
+      "alerts": 239,
+      "precision": 0.3472803347280335
+    },
+    {
+      "rule": "Dormant account reactivated",
+      "code": "R4",
+      "alerts": 13,
+      "precision": 0.3076923076923077
+    },
+    {
+      "rule": "Many new senders",
+      "code": "R5",
+      "alerts": 517,
+      "precision": 0.1218568665377176
+    }
+  ],
+  "by_typology": {
+    "dormant_burst": {
+      "customer_weeks": 14,
+      "caught_by_rules": 0.7857142857142857,
+      "in_queue": 0.35714285714285715
+    },
+    "funnel": {
+      "customer_weeks": 75,
+      "caught_by_rules": 0.7866666666666666,
+      "in_queue": 0.56
+    },
+    "high_risk_wires": {
+      "customer_weeks": 107,
+      "caught_by_rules": 0.7663551401869159,
+      "in_queue": 0.8037383177570093
+    },
+    "mule": {
+      "customer_weeks": 102,
+      "caught_by_rules": 0.12745098039215685,
+      "in_queue": 0.35294117647058826
+    },
+    "structuring": {
+      "customer_weeks": 101,
+      "caught_by_rules": 0.8415841584158416,
+      "in_queue": 0.8811881188118812
+    }
+  },
+  "segments": {
+    "cash_business": {
+      "share_of_alerts": 0.0,
+      "share_of_customers": 0.09156876295784382,
+      "share_of_suspicious": 0.0
+    },
+    "online_business": {
+      "share_of_alerts": 0.04,
+      "share_of_customers": 0.09917069799585349,
+      "share_of_suspicious": 0.06766917293233082
+    },
+    "retired": {
+      "share_of_alerts": 0.19272727272727272,
+      "share_of_customers": 0.14720110573600553,
+      "share_of_suspicious": 0.17293233082706766
+    },
+    "salaried": {
+      "share_of_alerts": 0.6654545454545454,
+      "share_of_customers": 0.5236696613683484,
+      "share_of_suspicious": 0.6466165413533834
+    },
+    "student": {
+      "share_of_alerts": 0.10181818181818182,
+      "share_of_customers": 0.13838977194194885,
+      "share_of_suspicious": 0.11278195488721804
+    }
+  }
+}

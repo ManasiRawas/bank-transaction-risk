@@ -1,0 +1,6 @@
+code,rule,description
+R1,Structuring,Several cash deposits just under the reporting limit
+R2,Rapid movement,"Large money in, most of it straight out again"
+R3,High-risk jurisdiction,Payments to tier 3 jurisdictions
+R4,Dormant account reactivated,"Long silence, then significant money in"
+R5,Many new senders,Money pooled from many people for the first time
