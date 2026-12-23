@@ -1,5 +1,7 @@
 # Bank transaction risk dashboard
 
+**[Open the live app](https://manasi-bank-risk.streamlit.app)** · [![CI](https://github.com/ManasiRawas/bank-transaction-risk/actions/workflows/ci.yml/badge.svg)](https://github.com/ManasiRawas/bank-transaction-risk/actions/workflows/ci.yml)
+
 **Transaction monitoring for money-laundering risk:** SQL features and rules, a risk model that ranks alerts, an investigator queue with reasons, and threshold tuning. Streamlit app plus a Power BI kit.
 
 ![queue](docs/queue.png)
